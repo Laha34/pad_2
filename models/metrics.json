@@ -1,0 +1,48 @@
+{
+  "use_hybrid": false,
+  "horizon": 16,
+  "last_date": "2017-08-15",
+  "n_series": 100,
+  "interval": {
+    "q10": -0.17237514902373255,
+    "q90": 0.15060128858697894
+  },
+  "backtest": {
+    "all|LightGBM": {
+      "RMSLE": 0.1388,
+      "WAPE_%": 8.0286,
+      "MAE": 123.6986,
+      "Bias_%": 0.7777
+    },
+    "all|Prophet+LightGBM": {
+      "RMSLE": 0.1405,
+      "WAPE_%": 8.3678,
+      "MAE": 129.111,
+      "Bias_%": 0.7531
+    },
+    "all|SeasonalNaive": {
+      "RMSLE": 0.1757,
+      "WAPE_%": 12.2159,
+      "MAE": 188.0066,
+      "Bias_%": 5.0011
+    },
+    "top5|LightGBM": {
+      "RMSLE": 0.1342,
+      "WAPE_%": 7.0321,
+      "MAE": 514.8162,
+      "Bias_%": -0.3169
+    },
+    "top5|Prophet (per series)": {
+      "RMSLE": 0.6629,
+      "WAPE_%": 98.5814,
+      "MAE": 7419.6088,
+      "Bias_%": 88.417
+    },
+    "top5|SeasonalNaive": {
+      "RMSLE": 0.1327,
+      "WAPE_%": 10.959,
+      "MAE": 805.9742,
+      "Bias_%": 4.6707
+    }
+  }
+}

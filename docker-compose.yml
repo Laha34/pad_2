@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports: ["5000:5000"]
+    volumes:
+      - ./models:/app/models:ro      # артефакти після `python -m demand.train`
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health')"]
+      interval: 15s
+      retries: 5
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    ports: ["8501:8501"]
+    environment:
+      API_URL: http://api:5000
+    depends_on:
+      api:
+        condition: service_healthy

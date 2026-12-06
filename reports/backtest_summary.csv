@@ -1,0 +1,7 @@
+subset,model,RMSLE,WAPE_%,MAE,Bias_%
+all,LightGBM,0.1388,8.0286,123.6986,0.7777
+all,Prophet+LightGBM,0.1405,8.3678,129.111,0.7531
+all,SeasonalNaive,0.1757,12.2159,188.0066,5.0011
+top5,LightGBM,0.1342,7.0321,514.8162,-0.3169
+top5,Prophet (per series),0.6629,98.5814,7419.6088,88.417
+top5,SeasonalNaive,0.1327,10.959,805.9742,4.6707
